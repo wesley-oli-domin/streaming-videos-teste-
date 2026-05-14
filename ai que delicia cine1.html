@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Ai que delicia Cine</title>
+
+<style>
+
+:root{
+  --bg:#0b0f17;
+  --card:#141b26;
+  --card-hover:#1d2636;
+  --text:#ffffff;
+  --secondary:#a8b3c7;
+  --primary:#7c4dff;
+  --border:#283246;
+  --shadow:rgba(0,0,0,.35);
+}
+
+body.light{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --card-hover:#eef2fb;
+  --text:#111827;
+  --secondary:#5e6a84;
+  --primary:#6d28d9;
+  --border:#dbe2ef;
+  --shadow:rgba(0,0,0,.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:.3s;
+}
+
+/* INTRO */
+
+.intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+  animation:fadeOut 1s ease forwards;
+  animation-delay:3s;
+}
+
+.intro h1{
+  font-size:4rem;
+  color:white;
+  letter-spacing:4px;
+  animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    text-shadow:0 0 10px #7c4dff;
+  }
+  to{
+    text-shadow:
+    0 0 20px #7c4dff,
+    0 0 40px #7c4dff;
+  }
+}
+
+@keyframes fadeOut{
+  to{
+    opacity:0;
+    visibility:hidden;
+  }
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,.65);
+  border-bottom:1px solid var(--border);
+}
+
+.topbar{
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:2rem;
+  font-weight:bold;
+  color:var(--primary);
+}
+
+.logo img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.search{
+  flex:1;
+  max-width:500px;
+}
+
+.search input{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  outline:none;
+}
+
+.theme-btn{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* NAV */
+
+nav{
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:12px 5%;
+}
+
+nav a{
+  display:inline-block;
+  margin-right:10px;
+  padding:10px 16px;
+  background:var(--card);
+  border-radius:10px;
+  color:var(--secondary);
+  transition:.3s;
+  text-decoration:none;
+}
+
+nav a:hover{
+  background:var(--primary);
+  color:white;
+}
+
+/* HERO */
+
+.hero{
+  min-height:70vh;
+  display:flex;
+  align-items:center;
+  padding:60px 5%;
+  background:
+  linear-gradient(to right, rgba(0,0,0,.88), rgba(0,0,0,.35)),
+  url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-content{
+  max-width:650px;
+}
+
+.hero h1{
+  font-size:4rem;
+  margin-bottom:20px;
+}
+
+.hero p{
+  color:#d5d5d5;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:14px 24px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:white;
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  color:white;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+/* SECTION */
+
+section{
+  padding:45px 5%;
+}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.section-title h2{
+  font-size:1.8rem;
+}
+
+.fake-viewers{
+  color:#7cff7c;
+  font-size:.95rem;
+}
+
+.anime-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:22px;
+}
+
+.anime-card{
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  transition:.3s;
+  cursor:pointer;
+  box-shadow:0 5px 20px var(--shadow);
+  position:relative;
+}
+
+.anime-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  background:var(--card-hover);
+}
+
+.anime-card img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+}
+
+.anime-info{
+  padding:16px;
+}
+
+.anime-info h3{
+  margin-bottom:8px;
+}
+
+.anime-info p{
+  color:var(--secondary);
+}
+
+/* BADGE */
+
+.badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#ff2f5b;
+  color:white;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:bold;
+}
+
+/* MUSIC PLAYER */
+
+.music-player{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:99999;
+}
+
+.music-player button{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:14px 18px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:bold;
+  box-shadow:0 5px 20px rgba(0,0,0,.35);
+}
+
+/* EMOJIS */
+
+.emoji{
+  position:fixed;
+  top:-40px;
+  font-size:28px;
+  animation:fall linear forwards;
+  z-index:9999;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:40px 5%;
+  border-top:1px solid var(--border);
+  color:var(--secondary);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:2.3rem;
+  }
+
+  .hero{
+    min-height:55vh;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro">
+  <h1>linguiça paralela</h1>
+</div>
+
+<!-- HEADER -->
+<header>
+
+  <div class="topbar">
+
+    <div class="logo">
+      <img src="https://cpng.pikpng.com/pngl/s/406-4063409_jailsonmendes-jailson-mendes-sol-cartoon-clipart.png">
+      <span>Ai que delicia cine!</span>
+    </div>
+
+    <div class="search">
+      <input type="text" placeholder="Pesquise a peça que você queria...">
+    </div>
+
+    <button class="theme-btn" id="themeToggle">
+      Alterar Tema
+    </button>
+
+  </div>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Ação</a>
+    <a href="#">Comédia</a>
+    <a href="#">Terror</a>
+    <a href="#">Romance</a>
+    <a href="#">Aventura</a>
+    <a href="#">Mais acessados</a>
+    <a href="#">Recentes</a>
+    <a href="#">A-Z</a>
+  </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>essa peça que você queria?</h1>
+
+    <p>
+      Plataforma moderna, rápida e responsiva com catálogo lendário,
+      momentos clássicos da internet e muito conteúdo para zoar com os amigos.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-primary">Assistir Agora</a>
+      <a href="#" class="btn btn-secondary">Explorar o pai de familia</a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RECENTES -->
+<section>
+
+  <div class="section-title">
+    <h2>Recentemente adicionados</h2>
+    <div class="fake-viewers">
+      🔴 14.392 assistindo agora
+    </div>
+  </div>
+
+  <div class="anime-grid">
+
+    <div class="anime-card">
+      <div class="badge">TRENDING</div>
+
+      <img src="https://picsum.photos/300/450?random=11">
+
+      <div class="anime-info">
+        <h3>“Que delícia cara...”</h3>
+        <p>Humor • Clássicos BR</p>
+      </div>
+    </div>
+
+    <div class="anime-card">
+      <img src="https://picsum.photos/300/450?random=12">
+
+      <div class="anime-info">
+        <h3>“Ai que loucura!”</h3>
+        <p>Meme • Nostalgia</p>
+      </div>
+    </div>
+
+    <div class="anime-card">
+
+      <div class="badge">NOVO</div>
+
+      <img src="https://picsum.photos/300/450?random=13">
+
+      <div class="anime-info">
+        <h3>“Olha a brincadeira...”</h3>
+        <p>Internet • Humor</p>
+      </div>
+    </div>
+
+    <div class="anime-card">
+      <img src="https://picsum.photos/300/450?random=14">
+
+      <div class="anime-info">
+        <h3>“Receba...”</h3>
+        <p>Top Memes • BR</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MAIS ACESSADOS -->
+<section>
+
+  <div class="section-title">
+    <h2>Mais acessados</h2>
+  </div>
+
+  <div class="anime-grid">
+
+    <div class="anime-card">
+      <img src="https://picsum.photos/300/450?random=15">
+
+      <div class="anime-info">
+        <h3>Peter Griffin vs Anime</h3>
+        <p>Comédia • Caos</p>
+      </div>
+    </div>
+
+    <div class="anime-card">
+      <img src="https://picsum.photos/300/450?random=16">
+
+      <div class="anime-info">
+        <h3>Meme Universe</h3>
+        <p>Shitpost • Humor</p>
+      </div>
+    </div>
+
+    <div class="anime-card">
+      <img src="https://picsum.photos/300/450?random=17">
+
+      <div class="anime-info">
+        <h3>Brazilian Legends</h3>
+        <p>Clássicos • BR</p>
+      </div>
+    </div>
+
+    <div class="anime-card">
+      <img src="https://picsum.photos/300/450?random=18">
+
+      <div class="anime-info">
+        <h3>Ultimate Meme Saga</h3>
+        <p>Comédia • Viral</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PLAYER -->
+<div class="music-player">
+
+  <button id="musicBtn">
+    ▶ Tocar Música
+  </button>
+
+  <audio id="bgMusic" loop>
+    <source src="musicas/meme.mp3" type="audio/mp3">
+  </audio>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 AnimeStream — Interface meme edition
+</footer>
+
+<script>
+
+/* TEMA */
+
+const themeBtn = document.getElementById('themeToggle');
+
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+});
+
+/* MÚSICA */
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let playing = false;
+
+musicBtn.addEventListener("click", () => {
+
+  if(!playing){
+    music.play();
+    musicBtn.innerText = "⏸ Pausar Música";
+    playing = true;
+  }else{
+    music.pause();
+    musicBtn.innerText = "▶ Tocar Música";
+    playing = false;
+  }
+
+});
+
+/* EFEITO EMOJIS */
+
+const emojis = ["🔥","😂","💀","🎬","📺","⭐"];
+
+function createEmoji(){
+
+  const emoji = document.createElement("div");
+
+  emoji.classList.add("emoji");
+
+  emoji.innerText =
+  emojis[Math.floor(Math.random() * emojis.length)];
+
+  emoji.style.left = Math.random() * 100 + "vw";
+
+  emoji.style.animationDuration =
+  (Math.random() * 3 + 4) + "s";
+
+  document.body.appendChild(emoji);
+
+  setTimeout(() => {
+    emoji.remove();
+  }, 7000);
+
+}
+
+setInterval(createEmoji, 600);
+
+/* HOVER SOUND */
+
+const cards = document.querySelectorAll(".anime-card");
+
+cards.forEach(card => {
+
+  card.addEventListener("mouseenter", () => {
+
+    card.style.boxShadow =
+    "0 0 25px rgba(124,77,255,.8)";
+
+  });
+
+  card.addEventListener("mouseleave", () => {
+
+    card.style.boxShadow =
+    "0 5px 20px rgba(0,0,0,.35)";
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
